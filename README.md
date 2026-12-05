@@ -24,6 +24,29 @@ npx --yes github:Zluowa/domain-ai-sec-auditor stripe.com docs.stripe.com --json 
 
 > **Security note**: The auditor resolves DNS before connecting and blocks private, loopback, link-local, RFC 2544 (`198.18.0.0/15`), and IPv6 transition/NAT64 addresses to prevent SSRF. If you run behind a local TUN/Fake-IP proxy (`198.18.x.x`), bypass fake-IP mode for target domains so real public IPs are audited.
 
+### Live x402 v2 Pay-Per-Call API (`$0.005` Base USDC — No API Key, No Signup)
+
+Autonomous AI agents can call both SSRF-hardened endpoints directly over HTTP x402 v2 (`eip155:8453` Base Mainnet USDC, Aegis-healthy, `402index.io` verified, listed on PayAPI Market):
+
+| Endpoint | Price | Accepted Input Fields | Deterministic Output |
+|---|---:|---|---|
+| `POST /api/v1/audit-domain` | `$0.005` | `url` (aliases: `domain`, `host`, `target`) | `overallScore`, `grade`, `aiReadinessScore`, `httpSecurityScore`, `tls`, `dns`, `findings` |
+| `POST /api/v1/audit-x402` | `$0.005` | `url` (aliases: `endpoint`, `target`) | `verdict` (`trusted`\|`caution`\|`broken`), `trustScore`, `x402Valid`, `primaryQuote`, `discovery` |
+
+```bash
+# Free discovery manifests & OpenAPI spec
+curl -s https://agentready-websec-x402-api.vercel.app/.well-known/x402
+curl -s https://agentready-websec-x402-api.vercel.app/openapi.json
+curl -s https://agentready-websec-x402-api.vercel.app/llms.txt
+
+# Inspect HTTP 402 challenge for pre-payment x402 endpoint verification (HTTPS-only, SSRF-hardened)
+curl -i -X POST https://agentready-websec-x402-api.vercel.app/api/v1/audit-x402 \
+  -H "Content-Type: application/json" \
+  -d '{"url":"https://mcpguard-x402-api.vercel.app/api/v1/audit-mcp"}'
+```
+
+> **Zero false settlement**: SSRF/private targets, non-HTTPS URLs, and conflicting aliases return `HTTP 400` (`"settled": false`) before on-chain settlement.
+
 ---
 
 ## What It Audits (5 Deterministic Pillars, Zero LLM Hallucinations)
