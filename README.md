@@ -141,3 +141,9 @@ cd domain-ai-sec-auditor
 npm test
 node cli/agentready.mjs --help
 ```
+
+## Companion live x402 APIs and remote MCP
+
+- [MCPGuard](https://mcpguard-x402-api.vercel.app) · [Domain WebSec](https://agentready-websec-x402-api.vercel.app) · [DataShape](https://datashape-x402-api.vercel.app) · [EvidenceJSON](https://evidencejson-x402-api.vercel.app)
+- Remote MCP endpoint for MCPGuard: [`POST /mcp`](https://mcpguard-x402-api.vercel.app/mcp) · [health](https://mcpguard-x402-api.vercel.app/api/health) · [x402 discovery](https://mcpguard-x402-api.vercel.app/.well-known/x402)
+
